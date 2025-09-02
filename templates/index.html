@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kripto Para Tahmin Sistemi - Gelişmiş Analiz</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-chart-line"></i>
+                    <h1>Kripto Para Tahmin Sistemi</h1>
+                    <span class="subtitle">Gelişmiş AI Analiz Platformu</span>
+                </div>
+                <div class="header-actions">
+                    <button id="refreshBtn" class="btn btn-primary">
+                        <i class="fas fa-sync-alt"></i> Yenile
+                    </button>
+                    <button id="updateModelsBtn" class="btn btn-secondary">
+                        <i class="fas fa-brain"></i> Modelleri Güncelle
+                    </button>
+                    <div class="status-indicator">
+                        <span id="statusText">Yükleniyor...</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Loading Screen -->
+    <div id="loadingScreen" class="loading-screen">
+        <div class="loading-content">
+            <div class="spinner"></div>
+            <h2>Modeller Eğitiliyor...</h2>
+            <p>Bu işlem birkaç dakika sürebilir</p>
+            <div id="loadingProgress">Hazırlanıyor...</div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container">
+            <!-- Stats Cards -->
+            <div class="stats-section">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-coins"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3 id="totalCryptos">0</h3>
+                            <p>Toplam Kripto Para</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-arrow-up"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3 id="predictedUp">0</h3>
+                            <p>Artış Tahmini</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-arrow-down"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3 id="predictedDown">0</h3>
+                            <p>Azalış Tahmini</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-percentage"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3 id="accuracyRate">0%</h3>
+                            <p>Genel Doğruluk</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Model Performance -->
+            <div class="performance-section">
+                <div class="performance-card">
+                    <h3><i class="fas fa-chart-bar"></i> Model Performansı</h3>
+                    <div class="performance-grid">
+                        <div class="performance-item">
+                            <span class="label">Genel Doğruluk:</span>
+                            <span class="value" id="generalAccuracy">0%</span>
+                        </div>
+                        <div class="performance-item">
+                            <span class="label">Son Güncelleme:</span>
+                            <span class="value" id="lastUpdate">-</span>
+                        </div>
+                        <div class="performance-item">
+                            <span class="label">Eğitim Verisi:</span>
+                            <span class="value" id="trainingData">-</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Crypto Menu -->
+            <div class="crypto-menu">
+                <h2 class="section-title">
+                    <i class="fas fa-list"></i>
+                    Kripto Para Menüsü
+                </h2>
+                <div class="menu-controls">
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input type="text" id="searchInput" placeholder="Kripto para ara...">
+                    </div>
+                    <div class="filter-buttons">
+                        <button class="filter-btn active" data-filter="all">Tümü</button>
+                        <button class="filter-btn" data-filter="up">Artış</button>
+                        <button class="filter-btn" data-filter="down">Azalış</button>
+                    </div>
+                </div>
+                <div id="cryptoMenu" class="crypto-menu-grid">
+                    <!-- Crypto menu items will be loaded here -->
+                </div>
+            </div>
+
+            <!-- Crypto Details -->
+            <div id="cryptoDetails" class="crypto-details" style="display: none;">
+                <div class="details-header">
+                    <button id="backBtn" class="btn btn-secondary">
+                        <i class="fas fa-arrow-left"></i> Geri
+                    </button>
+                    <h2 id="detailTitle">Kripto Para Detayları</h2>
+                </div>
+                <div id="detailContent" class="detail-content">
+                    <!-- Detail content will be loaded here -->
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4><i class="fas fa-info-circle"></i> Hakkında</h4>
+                    <p>Bu sistem, makine öğrenmesi algoritmaları kullanarak kripto para fiyat tahminleri yapar.</p>
+                </div>
+                <div class="footer-section">
+                    <h4><i class="fas fa-exclamation-triangle"></i> Uyarı</h4>
+                    <p>Bu tahminler yatırım tavsiyesi değildir. Yatırım kararlarınızı kendi sorumluluğunuzda alın.</p>
+                </div>
+                <div class="footer-section">
+                    <h4><i class="fas fa-copyright"></i> Telif Hakkı</h4>
+                    <p>&copy; 2024 Kripto Para Tahmin Sistemi. Tüm hakları saklıdır.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
